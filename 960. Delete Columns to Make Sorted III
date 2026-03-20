@@ -1,0 +1,24 @@
+class Solution:
+    def minDeletionSize(self, strs):
+        n = len(strs)    # количество строк
+        W = len(strs[0]) # длина каждой строки (количество столбцов)
+
+        # dp[j] — длина наибольшего возможного набора столбцов заканчивающегося ровно на столбце j
+        dp = []
+        for j in range(W):
+            dp.append(1)
+
+        for j in range(1, W):
+            for i in range(j):
+
+                # проверяем для всех строк условие strs[row][i] <= strs[row][j]
+                can_add = True
+                for row in range(n):
+                    if strs[row][i] > strs[row][j]:
+                        can_add = False
+                        break
+
+                # если столбец j можно присоединить после столбца i — обновляем dp[j]
+                if can_add:
+                    dp[j] = max(dp[j], dp[i] + 1)
+        return W - max(dp)
